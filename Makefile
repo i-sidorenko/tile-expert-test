@@ -11,4 +11,11 @@ down:
 reset:
 	$(DC) down -v
 
-.PHONY: up down reset
+migrate:
+	$(PHP) php bin/console doctrine:migrations:migrate -n
+
+migrate-prev:
+	$(PHP) php bin/console doctrine:migrations:migrate prev -n
+
+
+.PHONY: up down reset migrate migrate-prev
