@@ -12,3 +12,12 @@ ENV COMPOSER_ALLOW_SUPERUSER=1 \
     SERVER_NAME=":80"
 
 COPY docker/php/conf.d/app.ini $PHP_INI_DIR/conf.d/zz-app.ini
+
+FROM base AS app
+
+COPY composer.json composer.lock symfony.lock ./
+RUN composer install --prefer-dist --no-scripts --no-autoloader --no-progress
+
+COPY . .
+RUN composer dump-autoload --optimize \
+    && composer run-script post-install-cmd
