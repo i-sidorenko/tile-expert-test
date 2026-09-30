@@ -1,0 +1,8 @@
+.git
+.idea
+var
+vendor
+public/bundles
+.phpunit.cache
+.env.local
+.env.*.local
