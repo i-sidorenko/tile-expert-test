@@ -20,4 +20,8 @@ RUN composer install --prefer-dist --no-scripts --no-autoloader --no-progress
 
 COPY . .
 RUN composer dump-autoload --optimize \
-    && composer run-script post-install-cmd
+    && composer run-script post-install-cmd \
+    && chmod +x docker/php/entrypoint.sh
+
+ENTRYPOINT ["docker/php/entrypoint.sh"]
+CMD ["frankenphp", "run", "--config", "/etc/frankenphp/Caddyfile"]

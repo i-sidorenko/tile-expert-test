@@ -266,6 +266,14 @@ class Order
         $this->articles = new ArrayCollection();
     }
 
+    public function assignNumber(): void
+    {
+        if (null === $this->id) {
+            throw new \LogicException('Order must be persisted before a number can be assigned.');
+        }
+        $this->number ??= \sprintf('TE%08d', $this->id);
+    }
+
     #[ORM\PreUpdate]
     public function touch(): void
     {

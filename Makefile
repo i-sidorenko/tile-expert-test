@@ -17,5 +17,7 @@ migrate:
 migrate-prev:
 	$(PHP) php bin/console doctrine:migrations:migrate prev -n
 
+seed:
+	$(PHP) php bin/console app:orders:seed --count=$(or $(COUNT),1000) --no-debug
 
-.PHONY: up down reset migrate migrate-prev
+.PHONY: up down reset migrate migrate-prev seed
