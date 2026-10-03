@@ -20,4 +20,9 @@ migrate-prev:
 seed:
 	$(PHP) php bin/console app:orders:seed --count=$(or $(COUNT),1000) --no-debug
 
-.PHONY: up down reset migrate migrate-prev seed
+test:
+	$(PHP_TEST) php bin/console doctrine:database:create --if-not-exists -n
+	$(PHP_TEST) php bin/console doctrine:migrations:migrate -n
+	$(PHP_TEST) php bin/phpunit
+
+.PHONY: up down reset migrate migrate-prev seed test

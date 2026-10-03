@@ -17,3 +17,13 @@ framework:
         # Namespaced pools use the above "app" backend by default
         #pools:
             #my.dedicated.cache: null
+        pools:
+            cache.prices:
+                adapter: cache.app
+                default_lifetime: 3600
+when@test:
+    framework:
+        cache:
+            pools:
+                cache.prices:
+                    adapter: cache.adapter.array

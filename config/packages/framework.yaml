@@ -7,9 +7,19 @@ framework:
 
     #esi: true
     #fragments: true
+    http_client:
+        scoped_clients:
+            tile_expert.client:
+                base_uri: 'https://tile.expert'
+                timeout: 10
+                max_redirects: 3
+                headers:
+                    User-Agent: 'Mozilla/5.0 (compatible; TileExpertTestTask/1.0)'
 
 when@test:
     framework:
         test: true
         session:
             storage_factory_id: session.storage.factory.mock_file
+        http_client:
+            mock_response_factory: App\Tests\Support\TileExpertMockResponseFactory
