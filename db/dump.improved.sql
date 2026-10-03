@@ -1,3 +1,7 @@
+-- Улучшенная схема orders / orders_article (MySQL 8.4).
+-- Получена через mysqldump --no-data после миграций
+-- Version20260930090626 (исходный дамп) и Version20261001090000 (улучшения).
+-- Что изменено и почему — docs/DATABASE.md.
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `orders` (

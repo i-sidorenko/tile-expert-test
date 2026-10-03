@@ -17,6 +17,10 @@ migrate:
 migrate-prev:
 	$(PHP) php bin/console doctrine:migrations:migrate prev -n
 
+dump-schema: ## Снять дамп схемы orders / orders_article
+	{ printf -- '-- …строка 1…\n-- …строка 2…\n\n'; \
+	  $(DC) exec -T mysql mysqldump … ; } > db/dump.improved.sql
+  
 seed:
 	$(PHP) php bin/console app:orders:seed --count=$(or $(COUNT),1000) --no-debug
 
