@@ -29,5 +29,7 @@ test:
 	$(PHP_TEST) php bin/console doctrine:database:create --if-not-exists -n
 	$(PHP_TEST) php bin/console doctrine:migrations:migrate -n
 	$(PHP_TEST) php bin/phpunit
+create-test:
+	$(PHP) php bin/console make:test
 
-.PHONY: up down reset migrate migrate-prev seed test dump-schema
+.PHONY: up down reset migrate migrate-prev seed test dump-schema create-test
