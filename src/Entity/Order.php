@@ -9,6 +9,7 @@ use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Serializer\Attribute\Ignore;
 
 #[ORM\Entity(repositoryClass: OrderRepository::class)]
 #[ORM\Table(name: 'orders', options: ['comment' => 'Хранит информацию о заказах'])]
@@ -301,7 +302,7 @@ class Order
 
         return $this;
     }
-
+    #[Ignore]
     public function getToken(): string
     {
         return $this->token;
@@ -1148,6 +1149,7 @@ class Order
         return $this;
     }
 
+    #[Ignore]
     public function getBankDetails(): ?string
     {
         return $this->bankDetails;
