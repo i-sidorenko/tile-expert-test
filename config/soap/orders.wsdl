@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions name="Orders"
+             targetNamespace="urn:tile-expert:orders"
+             xmlns="http://schemas.xmlsoap.org/wsdl/"
+             xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+             xmlns:tns="urn:tile-expert:orders"
+             xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <types>
+        <xsd:schema targetNamespace="urn:tile-expert:orders" elementFormDefault="qualified">
+            <xsd:complexType name="OrderArticle">
+                <xsd:sequence>
+                    <xsd:element name="article_id" type="xsd:int"/>
+                    <xsd:element name="amount" type="xsd:decimal"/>
+                    <xsd:element name="price" type="xsd:decimal"/>
+                    <xsd:element name="price_eur" type="xsd:decimal" minOccurs="0"/>
+                    <xsd:element name="currency" type="xsd:string" minOccurs="0"/>
+                    <xsd:element name="measure" type="xsd:string" minOccurs="0"/>
+                    <xsd:element name="weight" type="xsd:decimal"/>
+                    <xsd:element name="packaging_count" type="xsd:decimal"/>
+                    <xsd:element name="pallet" type="xsd:decimal"/>
+                    <xsd:element name="packaging" type="xsd:decimal"/>
+                    <xsd:element name="multiple_pallet" type="xsd:int" minOccurs="0"/>
+                    <xsd:element name="swimming_pool" type="xsd:boolean" minOccurs="0"/>
+                </xsd:sequence>
+            </xsd:complexType>
+            <xsd:complexType name="OrderArticleList">
+                <xsd:sequence>
+                    <xsd:element name="article" type="tns:OrderArticle" maxOccurs="unbounded"/>
+                </xsd:sequence>
+            </xsd:complexType>
+            <xsd:element name="createOrderRequest">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="name" type="xsd:string"/>
+                        <xsd:element name="email" type="xsd:string"/>
+                        <xsd:element name="client_name" type="xsd:string"/>
+                        <xsd:element name="client_surname" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="company_name" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="description" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="locale" type="xsd:string"/>
+                        <xsd:element name="currency" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="measure" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="pay_type" type="xsd:int"/>
+                        <xsd:element name="vat_type" type="xsd:int" minOccurs="0"/>
+                        <xsd:element name="vat_number" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="tax_number" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="user_id" type="xsd:int" minOccurs="0"/>
+                        <xsd:element name="token" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="delivery_type" type="xsd:int" minOccurs="0"/>
+                        <xsd:element name="delivery_country" type="xsd:int" minOccurs="0"/>
+                        <xsd:element name="delivery_index" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="delivery_region" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="delivery_city" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="delivery_address" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="delivery_building" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="delivery_apartment_office" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="delivery_phone_code" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="delivery_phone" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="articles" type="tns:OrderArticleList"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+            <xsd:element name="createOrderResponse">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="id" type="xsd:int"/>
+                        <xsd:element name="number" type="xsd:string"/>
+                        <xsd:element name="hash" type="xsd:string"/>
+                        <xsd:element name="status" type="xsd:int"/>
+                        <xsd:element name="create_date" type="xsd:dateTime"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+        </xsd:schema>
+    </types>
+
+    <message name="createOrderInput">
+        <part name="parameters" element="tns:createOrderRequest"/>
+    </message>
+    <message name="createOrderOutput">
+        <part name="parameters" element="tns:createOrderResponse"/>
+    </message>
+
+    <portType name="OrdersPortType">
+        <operation name="createOrder">
+            <input message="tns:createOrderInput"/>
+            <output message="tns:createOrderOutput"/>
+        </operation>
+    </portType>
+
+    <binding name="OrdersBinding" type="tns:OrdersPortType">
+        <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+        <operation name="createOrder">
+            <soap:operation soapAction="urn:tile-expert:orders#createOrder"/>
+            <input><soap:body use="literal"/></input>
+            <output><soap:body use="literal"/></output>
+        </operation>
+    </binding>
+
+    <service name="OrdersService">
+        <port name="OrdersPort" binding="tns:OrdersBinding">
+            <soap:address location="http://localhost/soap/orders"/>
+        </port>
+    </service>
+</definitions>

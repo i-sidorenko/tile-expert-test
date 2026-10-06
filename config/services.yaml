@@ -19,6 +19,8 @@ services:
     # this creates a service per class whose id is the fully-qualified class name
     App\:
         resource: '../src/'
+    App\Soap\SoapRequestValidator:
+        arguments: [ '%kernel.project_dir%/config/soap/orders.wsdl' ]
 
     # add more service definitions when explicit configuration is needed
     # please note that last definitions always *replace* previous ones

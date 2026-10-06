@@ -1,0 +1,25 @@
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:ord="urn:tile-expert:orders">
+  <soapenv:Body>
+    <ord:createOrderRequest>
+      <ord:name>Ordine Marca Corona Arteseta</ord:name>
+      <ord:email>mario.rossi@example.com</ord:email>
+      <ord:client_name>Mario</ord:client_name>
+      <ord:client_surname>Rossi</ord:client_surname>
+      <ord:locale>it</ord:locale>
+      <ord:pay_type>1</ord:pay_type>
+      <ord:delivery_city>Milano</ord:delivery_city>
+      <ord:articles>
+        <ord:article>
+          <ord:article_id>628660</ord:article_id>
+          <ord:amount>14.4</ord:amount>
+          <ord:price>59.99</ord:price>
+          <ord:weight>23.5</ord:weight>
+          <ord:packaging_count>1.44</ord:packaging_count>
+          <ord:pallet>57.6</ord:pallet>
+          <ord:packaging>1.44</ord:packaging>
+          <ord:swimming_pool>true</ord:swimming_pool>
+        </ord:article>
+      </ord:articles>
+    </ord:createOrderRequest>
+  </soapenv:Body>
+</soapenv:Envelope>
