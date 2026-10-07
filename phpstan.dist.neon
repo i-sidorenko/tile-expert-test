@@ -1,8 +1,11 @@
 parameters:
     level: 6
     paths:
-        - bin/
-        - config/
-        - public/
-        - src/
-        - tests/
+        - src
+        - tests
+    excludePaths:
+        - tests/bootstrap.php
+        - tests/object-manager.php
+    tmpDir: var/phpstan
+    doctrine:
+        objectManagerLoader: tests/object-manager.php
