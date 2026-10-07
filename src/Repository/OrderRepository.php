@@ -56,4 +56,24 @@ class OrderRepository extends ServiceEntityRepository
 
         return (int) $this->getEntityManager()->getConnection()->fetchOne($q, $params, $types);
     }
+
+    /**
+     *
+     * @param list<int> $ids
+     *
+     * @return list<Order>
+     */
+    public function findByIdsInOrder(array $ids): array
+    {
+        if ([] === $ids) {
+            return [];
+        }
+
+        $byId = [];
+        foreach ($this->findBy(['id' => $ids]) as $order) {
+            $byId[$order->getId()] = $order;
+        }
+
+        return array_values(array_filter(array_map(static fn (int $id) => $byId[$id] ?? null, $ids)));
+    }
 }
