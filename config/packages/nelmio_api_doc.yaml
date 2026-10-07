@@ -1,8 +1,10 @@
 nelmio_api_doc:
     documentation:
         info:
-            title: Title Expert Test APP
-            description: This is an awesome app!
+            title: Tile.Expert test task API
+            description: |
+                Цена товара с tile.expert, статистика заказов по периодам, получение заказа,
+                создание заказа (SOAP и REST) и полнотекстовый поиск заказов через Manticore.
             version: 1.0.0
     areas: # to filter documented areas
         path_patterns:
